@@ -44,6 +44,7 @@ const PAGES = {
   appliances: { title: '家電清單', add: () => Appliances.openAdd() },
   food: { title: '美食地圖', add: () => Food.openAdd() },
   tickets: { title: '票券', add: () => Tickets.openAdd() },
+  home: { title: '家裡', add: null },
   settings: { title: '設定', add: null },
 };
 let currentPage = 'stocks';

@@ -15,7 +15,7 @@
  * 看起來像「剛剛講的修正沒生效」,其實只是快取還沒過期。
  */
 (function () {
-  var CURRENT_V = '20261012'; // 每次 index.html 的 ?v= 更新時,這裡跟 version.txt 都要跟著改
+  var CURRENT_V = '20261225'; // 每次 index.html 的 ?v= 更新時,這裡跟 version.txt 都要跟著改
   fetch('version.txt?_=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.text(); })
     .then(function (v) {
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261012">
+<link rel="stylesheet" href="css/style.css?v=20261225">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🏠</text></svg>">
 </head>
 <body>
@@ -171,6 +171,18 @@
     </div>
   </section>
 
+  <!-- ============ 家裡 ============ -->
+  <!-- 這個 repo 和網站是公開的:3D 模型、格局、物品位置都不要放進來,這裡只放連結 -->
+  <section id="page-home" class="page">
+    <div class="card">
+      <h2>家裡物品地圖</h2>
+      <p class="hint">查東西放在哪裡、登記新的物品。為了保護隱私,內容放在需要登入 Claude 的頁面,沒有開放給你的話會打不開。</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://claude.ai/artifact/UVAFJuD2JRbqq38nZBcrRo" target="_blank" rel="noopener noreferrer" style="text-decoration:none;text-align:center">開啟地圖</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <nav class="tab-bar">
@@ -179,6 +191,7 @@
   <button class="tab" data-page="appliances"><span class="tab-icon">🔌</span>家電</button>
   <button class="tab" data-page="food"><span class="tab-icon">🍜</span>美食</button>
   <button class="tab" data-page="tickets"><span class="tab-icon">🎫</span>票券</button>
+  <button class="tab" data-page="home"><span class="tab-icon">🏠</span>家裡</button>
   <button class="tab" data-page="settings"><span class="tab-icon">⚙️</span>設定</button>
 </nav>
 
@@ -187,15 +200,15 @@
   <div id="modal" class="modal"></div>
 </div>
 
-<script src="js/store.js?v=20261012"></script>
-<script src="js/sheets.js?v=20261012"></script>
-<script src="js/tmdb.js?v=20261012"></script>
-<script src="js/shows.js?v=20261012"></script>
-<script src="js/appliances.js?v=20261012"></script>
-<script src="js/food.js?v=20261012"></script>
-<script src="js/tickets.js?v=20261012"></script>
-<script src="js/stocks.js?v=20261012"></script>
-<script src="js/knowledge.js?v=20261012"></script>
-<script src="js/app.js?v=20261012"></script>
+<script src="js/store.js?v=20261225"></script>
+<script src="js/sheets.js?v=20261225"></script>
+<script src="js/tmdb.js?v=20261225"></script>
+<script src="js/shows.js?v=20261225"></script>
+<script src="js/appliances.js?v=20261225"></script>
+<script src="js/food.js?v=20261225"></script>
+<script src="js/tickets.js?v=20261225"></script>
+<script src="js/stocks.js?v=20261225"></script>
+<script src="js/knowledge.js?v=20261225"></script>
+<script src="js/app.js?v=20261225"></script>
 </body>
 </html>
