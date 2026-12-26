@@ -15,7 +15,7 @@
  * 看起來像「剛剛講的修正沒生效」,其實只是快取還沒過期。
  */
 (function () {
-  var CURRENT_V = '20261225'; // 每次 index.html 的 ?v= 更新時,這裡跟 version.txt 都要跟著改
+  var CURRENT_V = '20261226'; // 每次 index.html 的 ?v= 更新時,這裡跟 version.txt 都要跟著改
   fetch('version.txt?_=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.text(); })
     .then(function (v) {
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261225">
+<link rel="stylesheet" href="css/style.css?v=20261226">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🏠</text></svg>">
 </head>
 <body>
@@ -44,29 +44,8 @@
 
 <main id="main">
 
-  <!-- ============ 股票 ============ -->
-  <section id="page-stocks" class="page active">
-    <div class="segmented" id="stock-view">
-      <button data-view="list" class="active">📈 追蹤清單</button>
-      <button data-view="knowledge">📚 知識庫</button>
-    </div>
-    <div id="stock-view-list">
-      <div id="stock-meta" class="stock-meta"></div>
-      <div id="stock-list" class="stock-list"></div>
-      <div id="stock-empty" class="empty hidden">
-        <div class="empty-icon">📈</div>
-        <p>還沒有追蹤的股票<br>按右上角「＋」新增</p>
-      </div>
-    </div>
-    <!-- 知識庫:台股題材背後的產業知識,跟股票放一起 -->
-    <div id="stock-view-knowledge" class="hidden">
-      <p class="hint" style="margin:2px 2px 12px">整理台股題材背後的產業知識與投資框架,公開內容、非投資建議。</p>
-      <div id="knowledge-list" class="knowledge-list"></div>
-    </div>
-  </section>
-
   <!-- ============ 追劇 ============ -->
-  <section id="page-shows" class="page">
+  <section id="page-shows" class="page active">
     <input type="search" id="show-search" class="list-search" placeholder="🔍 搜尋劇名/平台/筆記…" autocomplete="off">
     <div class="segmented" id="show-filter">
       <button data-status="watching" class="active">追劇中</button>
@@ -129,12 +108,18 @@
     </div>
   </section>
 
+  <!-- ============ 知識庫 ============ -->
+  <section id="page-knowledge" class="page">
+    <p class="hint" style="margin:2px 2px 12px">整理台股題材背後的產業知識與投資框架,公開內容、非投資建議。</p>
+    <div id="knowledge-list" class="knowledge-list"></div>
+  </section>
+
   <!-- ============ 設定 ============ -->
   <section id="page-settings" class="page">
     <div class="card">
       <h2>Google Sheet 同步</h2>
       <p class="hint">全家共用一份 <a href="https://docs.google.com/spreadsheets/d/1rS_foFkuoFXVdK_9QxEFUFO7cPwwbX4Y8d7HY7yvIhI/edit" target="_blank">FAMIAP Google Sheet</a>。
-      啟用後,追劇清單、股票追蹤清單、家電清單、美食地圖和票券都會自動存進 Sheet(不再只存在這支手機裡),App 裡的新增、記錄、評分、筆記都會即時寫回,家人打開 App 也會看到同一份清單。<br>
+      啟用後,追劇清單、家電清單、美食地圖和票券都會自動存進 Sheet(不再只存在這支手機裡),App 裡的新增、記錄、評分、筆記都會即時寫回,家人打開 App 也會看到同一份清單。<br>
       啟用方式:照 <b>apps-script/Code.gs</b> 檔案開頭的 5 步驟部署,把網址貼到下面。</p>
       <input type="url" id="script-url" placeholder="貼上 Apps Script 網頁應用程式網址 (https://script.google.com/…/exec)" autocomplete="off">
       <div class="btn-row">
@@ -167,7 +152,7 @@
     </div>
     <div class="card">
       <h2>關於</h2>
-      <p class="hint">FAMIAP v1.0<br>台股資料來源:台灣證券交易所(上市)、證券櫃買中心(上櫃),每交易日收盤後自動更新<br>劇集資料來源:TMDB</p>
+      <p class="hint">FAMIAP v1.0<br>劇集資料來源:TMDB</p>
     </div>
   </section>
 
@@ -186,12 +171,12 @@
 </main>
 
 <nav class="tab-bar">
-  <button class="tab active" data-page="stocks"><span class="tab-icon">📈</span>股票</button>
-  <button class="tab" data-page="shows"><span class="tab-icon">📺</span>追劇</button>
+  <button class="tab active" data-page="shows"><span class="tab-icon">📺</span>追劇</button>
   <button class="tab" data-page="appliances"><span class="tab-icon">🔌</span>家電</button>
   <button class="tab" data-page="food"><span class="tab-icon">🍜</span>美食</button>
   <button class="tab" data-page="tickets"><span class="tab-icon">🎫</span>票券</button>
   <button class="tab" data-page="home"><span class="tab-icon">🏠</span>家裡</button>
+  <button class="tab" data-page="knowledge"><span class="tab-icon">📚</span>知識庫</button>
   <button class="tab" data-page="settings"><span class="tab-icon">⚙️</span>設定</button>
 </nav>
 
@@ -200,15 +185,14 @@
   <div id="modal" class="modal"></div>
 </div>
 
-<script src="js/store.js?v=20261225"></script>
-<script src="js/sheets.js?v=20261225"></script>
-<script src="js/tmdb.js?v=20261225"></script>
-<script src="js/shows.js?v=20261225"></script>
-<script src="js/appliances.js?v=20261225"></script>
-<script src="js/food.js?v=20261225"></script>
-<script src="js/tickets.js?v=20261225"></script>
-<script src="js/stocks.js?v=20261225"></script>
-<script src="js/knowledge.js?v=20261225"></script>
-<script src="js/app.js?v=20261225"></script>
+<script src="js/store.js?v=20261226"></script>
+<script src="js/sheets.js?v=20261226"></script>
+<script src="js/tmdb.js?v=20261226"></script>
+<script src="js/shows.js?v=20261226"></script>
+<script src="js/appliances.js?v=20261226"></script>
+<script src="js/food.js?v=20261226"></script>
+<script src="js/tickets.js?v=20261226"></script>
+<script src="js/knowledge.js?v=20261226"></script>
+<script src="js/app.js?v=20261226"></script>
 </body>
 </html>

@@ -39,17 +39,16 @@ document.getElementById('modal-backdrop').addEventListener('click', e => {
 
 /* ---------- 頁籤 ---------- */
 const PAGES = {
-  stocks: { title: '台股追蹤', add: () => Stocks.openAdd() },
   shows: { title: '追劇清單', add: () => Shows.openAdd() },
   appliances: { title: '家電清單', add: () => Appliances.openAdd() },
   food: { title: '美食地圖', add: () => Food.openAdd() },
   tickets: { title: '票券', add: () => Tickets.openAdd() },
   home: { title: '家裡', add: null },
+  knowledge: { title: '知識庫', add: null },
   settings: { title: '設定', add: null },
 };
-let currentPage = 'stocks';
+let currentPage = 'shows';
 let knowledgeLoaded = false;
-let stockView = 'list'; // 股票頁裡的子畫面:list(追蹤清單)/ knowledge(知識庫)
 
 function switchPage(page) {
   currentPage = page;
@@ -58,27 +57,13 @@ function switchPage(page) {
   document.querySelectorAll('.page').forEach(p =>
     p.classList.toggle('active', p.id === 'page-' + page));
   document.getElementById('header-title').textContent = PAGES[page].title;
-  // 知識庫沒有「新增」可按,切到知識庫時右上角＋先藏起來
-  const noAdd = !PAGES[page].add || (page === 'stocks' && stockView === 'knowledge');
-  document.getElementById('header-action').classList.toggle('hidden', noAdd);
-  if (page === 'food') Food.onShow(); // 每次打開都重新定位,看看是不是人就在哪間店附近
-}
-
-/* ---------- 股票頁:追蹤清單 / 知識庫切換(知識庫是台股題材的產業知識,所以放在股票底下) ---------- */
-function switchStockView(view) {
-  stockView = view;
-  document.querySelectorAll('#stock-view button').forEach(b =>
-    b.classList.toggle('active', b.dataset.view === view));
-  document.getElementById('stock-view-list').classList.toggle('hidden', view !== 'list');
-  document.getElementById('stock-view-knowledge').classList.toggle('hidden', view !== 'knowledge');
-  if (view === 'knowledge' && !knowledgeLoaded) {
+  document.getElementById('header-action').classList.toggle('hidden', !PAGES[page].add);
+  if (page === 'knowledge' && !knowledgeLoaded) {
     knowledgeLoaded = true;
     Knowledge.render();
   }
-  if (currentPage === 'stocks') switchPage('stocks'); // 更新右上角＋要不要顯示
+  if (page === 'food') Food.onShow(); // 每次打開都重新定位,看看是不是人就在哪間店附近
 }
-document.querySelectorAll('#stock-view button').forEach(btn =>
-  btn.addEventListener('click', () => switchStockView(btn.dataset.view)));
 
 document.querySelectorAll('.tab').forEach(tab =>
   tab.addEventListener('click', () => switchPage(tab.dataset.page)));
@@ -185,7 +170,6 @@ async function pullAndRender(quiet) {
     await Sheets.checkVersion(); // 部署的 Apps Script 太舊的話,在狀態列明講,不要讓使用者只看到莫名其妙的同步失敗
     if (!quiet && Sheets.heldKeys().size) toast('⚠️ 有變更還沒同步成功,這些資料先保留手機上的版本,沒有被覆蓋');
     Shows.render();
-    Stocks.render();
     Appliances.render();
     Food.render();
     Tickets.render();
@@ -234,12 +218,11 @@ document.getElementById('save-script').addEventListener('click', async () => {
     return;
   }
   const localShows = Store.load('shows', []);
-  const localStocks = Store.load('stocks', []);
   const localAppliances = Store.load('appliances', []);
   const localFood = Store.load('foodPlaces', []);
   const localTickets = Store.load('tickets', []);
-  const total = localShows.length + localStocks.length + localAppliances.length + localFood.length + localTickets.length;
-  if (total && confirm(`連線成功!要把這支手機現有的 ${localShows.length} 部劇 + ${localStocks.length} 檔股票 + ${localAppliances.length} 項家電 + ${localFood.length} 間美食店家 + ${localTickets.length} 張票券上傳到 Google Sheet 嗎?\n(家人的手機第一次啟用時選「取消」就好)`)) {
+  const total = localShows.length + localAppliances.length + localFood.length + localTickets.length;
+  if (total && confirm(`連線成功!要把這支手機現有的 ${localShows.length} 部劇 + ${localAppliances.length} 項家電 + ${localFood.length} 間美食店家 + ${localTickets.length} 張票券上傳到 Google Sheet 嗎?\n(家人的手機第一次啟用時選「取消」就好)`)) {
     syncStatus.textContent = '上傳中…';
     await Sheets.bulkUpload();
   }
@@ -271,7 +254,6 @@ document.getElementById('import-file').addEventListener('change', e => {
   Store.importAll(file, ok => {
     if (ok) {
       Shows.render();
-      Stocks.render();
       Appliances.render();
       Food.render();
       Tickets.render();
@@ -288,8 +270,7 @@ document.getElementById('import-file').addEventListener('change', e => {
 refreshTmdbStatus();
 refreshSyncStatus();
 Shows.render();          // 先用本機快取畫面
-Stocks.init();
-switchPage('stocks');
+switchPage('shows');
 // 家電資料存在 IndexedDB(非同步),要先讀進快取才能畫、才能同步
 Store.init().then(() => {
   Sheets.compactPending();
